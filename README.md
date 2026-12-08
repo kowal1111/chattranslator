@@ -1,24 +1,28 @@
 # Chat Translator (Forge 1.20.1)
 
-Client-side Minecraft chat auto-translator. Write in any language — the message goes to chat in the server language (Russian by default); other players' messages are translated for you, the original is shown on hover.
+Клиентский мод для Minecraft: автопереводчик чата. Пишешь на любом языке — сообщение уходит в чат на языке сервера (по умолчанию на русском). Сообщения других игроков переводятся для тебя, оригинал виден при наведении.
 
-- GUI menu (Right Alt / chat button / `/tr`), language picker with search (~130 languages)
-- Separate translator choice for your and others' messages, ★ quality 1–10 and live ping per engine
-- Engines: MyMemory, Google (4 endpoints), optional DeepL / Azure / LibreTranslate / Lingva with your own key
-- Low latency: hedged requests (backup engine kicks in if the first is slow), cache, instant send when text is already in the target language, all network off the game thread
+- Меню (правый Alt, кнопка в чате или `/tr`), выбор из ~130 языков с поиском
+- Отдельный выбор переводчика для своих и чужих сообщений, у каждого — ★ качество 1–10 и пинг
+- Переводчики: MyMemory, Google (4 сервера); DeepL / Azure / LibreTranslate / Lingva — со своим ключом
+- Без задержек: если первый переводчик тормозит, параллельно подключается запасной; кэш; русский текст уходит мгновенно без запроса в сеть; вся работа с сетью — вне игрового потока
 
-User guide (RU / KO): [GUIDE.md](GUIDE.md)
+Как пользоваться: [GUIDE.md](GUIDE.md)
 
-## Build
+## Скачать
 
-JDK 17, then:
+Готовый мод — в [релизах](https://github.com/kowal1111/chattranslator/releases). Положи jar в папку `mods` (нужен только на клиенте).
+
+## Сборка
+
+JDK 17, затем:
 
 ```
 gradle build
 ```
 
-The jar appears in `build/libs/`. Put it into `mods/` (client only).
+Jar появится в `build/libs/`.
 
-## License
+## Лицензия
 
 MIT
